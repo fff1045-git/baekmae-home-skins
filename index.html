@@ -22,7 +22,10 @@ img{display:block;width:100%;border-radius:8px}
 <header><h1>백매 스킨 12벌, 옛 그림과 새 그림</h1><p id="intro"></p></header>
 <main id="m"></main>
 <script>
-const V='1228c';      // 판 번호: 그림 · 영상을 바꿀 때마다 새로(옛것이 남아 보이지 않게)
+const V='1229a';      // 판 번호: 그림 · 영상을 바꿀 때마다 새로(옛것이 남아 보이지 않게)
+// 열 때마다 · 다시 볼 때마다 ver.txt(저장 안 함)와 견줘 옛 판이면 새 주소로 다시 연다
+const fresh=()=>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(t=>{t=t.trim();const q=new URLSearchParams(location.search);if(t&&t!==V&&(q.get('v')!==t||Date.now()-(+q.get('t')||0)>20000))location.replace(location.pathname+'?v='+t+'&t='+Date.now()+location.hash)}).catch(()=>{});
+fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
 const D=[[2,'속삭이는 흰 매화'],[3,'시공간의 잔향'],[4,'제일검'],[5,'운명을 비추는 홍련화'],[6,'물빛은 하늘에 닿아'],[7,'달빛은 호수처럼'],[9,'한겨울 복사꽃'],[14,'수국에 비 스치고'],[15,'물결치는 현악'],[18,'춘몽'],[20,'백일몽 덧그리며'],[21,'박명의 서곡']];
 const WAIT=[];      // 영상을 다시 찍는 중인 번호
 const MOVE=true;      // 게임에서 찍은 영상이 있으면 true
