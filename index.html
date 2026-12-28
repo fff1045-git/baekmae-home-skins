@@ -22,7 +22,7 @@ img{display:block;width:100%;border-radius:8px}
 <header><h1>백매 스킨 12벌, 옛 그림과 새 그림</h1><p id="intro"></p></header>
 <main id="m"></main>
 <script>
-const V='1229l';      // 판 번호: 그림 · 영상을 바꿀 때마다 새로(옛것이 남아 보이지 않게)
+const V='1229m';      // 판 번호: 그림 · 영상을 바꿀 때마다 새로(옛것이 남아 보이지 않게)
 // 열 때마다 · 다시 볼 때마다 ver.txt(저장 안 함)와 견줘 옛 판이면 새 주소로 다시 연다
 const fresh=()=>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(t=>{t=t.trim();const q=new URLSearchParams(location.search);if(t&&t!==V&&(q.get('v')!==t||Date.now()-(+q.get('t')||0)>20000))location.replace(location.pathname+'?v='+t+'&t='+Date.now()+location.hash)}).catch(()=>{});
 fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
