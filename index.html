@@ -22,9 +22,9 @@ img{display:block;width:100%;border-radius:8px}
 <header><h1>백매 스킨 12벌, 옛 그림과 새 그림</h1><p id="intro"></p></header>
 <main id="m"></main>
 <script>
-const V='1228b';      // 판 번호: 그림 · 영상을 바꿀 때마다 새로(옛것이 남아 보이지 않게)
+const V='1228c';      // 판 번호: 그림 · 영상을 바꿀 때마다 새로(옛것이 남아 보이지 않게)
 const D=[[2,'속삭이는 흰 매화'],[3,'시공간의 잔향'],[4,'제일검'],[5,'운명을 비추는 홍련화'],[6,'물빛은 하늘에 닿아'],[7,'달빛은 호수처럼'],[9,'한겨울 복사꽃'],[14,'수국에 비 스치고'],[15,'물결치는 현악'],[18,'춘몽'],[20,'백일몽 덧그리며'],[21,'박명의 서곡']];
-const WAIT=[4,9];      // 영상을 다시 찍는 중인 번호
+const WAIT=[];      // 영상을 다시 찍는 중인 번호
 const MOVE=true;      // 게임에서 찍은 영상이 있으면 true
 const L='<div class="lab"><span>옛 그림</span><span>새 그림</span></div>';
 const v=(k,c,n,t)=>`<div>${L}<video class="${c}" src="img/${k}${n}.mp4?v=${V}" poster="img/${k}${n}.jpg?v=${V}" muted loop playsinline controls preload="none" aria-label="${t}"></video></div>`;
